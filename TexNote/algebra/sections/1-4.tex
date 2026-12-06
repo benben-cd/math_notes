@@ -268,14 +268,14 @@
 \end{theorem}
 
 \begin{proposition}\label{prop:p-subgroup-product-not-subgroup}
-设 $G$是群且$|G|=p^k m$，其中 $p$ 为素数且 $\gcd(p,m)=1$。若 $H\leq G$ 的阶为 $p^k$，$K\leq G$ 的阶为 $p^d$，其中 $0<d\leq k$，且 $K\nsubseteq H$，则 $HK$ 不是 $G$ 的子群。
+设 $G$是群且$|G|=p^k m$，其中 $p$ 为素数且 $\gcd(p,m)=1$。若 $H\leq G$ 的阶为 $p^k$，$K\leq G$ 的阶为 $p^d$，其中 $0<d\leq k$，且 $K\nleq H$，则 $HK$ 不是 $G$ 的子群。
 \end{proposition}
 
 \begin{proof}
-% 修正说明：补足 K\nsubseteq H 推出 H\cap K 为 K 的真子群，以及阶的 p-指数矛盾。
+% 修正说明：补足 K\nleq H 推出 H\cap K 为 K 的真子群，以及阶的 p-指数矛盾。
 若 $HK\leq G$，由命题~\ref{prop:HK-cardinality}，
 \[
   |HK|=\frac{p^{k+d}}{|H\cap K|}.
 \]
-因为 $K\nsubseteq H$，所以 $H\cap K$ 是 $K$ 的真子群，从而 $|H\cap K|\leq p^{d-1}$。于是 $p^{k+1}\mid |HK|$。但 $|HK|\mid |G|=p^k m$ 且 $p\nmid m$，矛盾。
+因为 $K\nleq H$，所以 $H\cap K$ 是 $K$ 的真子群，从而 $|H\cap K|\leq p^{d-1}$。于是 $p^{k+1}\mid |HK|$。但 $|HK|\mid |G|=p^k m$ 且 $p\nmid m$，矛盾。
 \end{proof}

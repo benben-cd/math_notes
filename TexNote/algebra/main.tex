@@ -41,6 +41,8 @@
 \usepackage[hidelinks,unicode]{hyperref}
 % 交叉引用：每条带编号的结论在环境开头写唯一的 \label{类型:含义}；
 % 正文用“定理~\ref{thm:...}”引用编号，或用 \hyperref[标签]{名称} 链接名称。
+% 子群关系记号统一：\leq 表示子群（允许相等），\lneq 表示真子群，\nleq 表示不是子群／不包含。
+% \lneq 与 \nleq 含义不同，不作同义替换；普通集合关系仍按集合记号处理。
 \newcommand{\unclear}[1]{\text{\color{red}[待确认：#1]}}
 
 \title{Hungerford《代数》自学笔记}
@@ -87,5 +89,11 @@
 
 % 第 2.6 节：有限群的分类。
 \input{sections/2-6}
+
+% 第 2.7 节：幂零群和可解群。
+\input{sections/2-7}
+
+% 第 2.8 节：正规和次正规序列。
+\input{sections/2-8}
 
 \end{document}

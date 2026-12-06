@@ -1,0 +1,660 @@
+% !TeX root = ../main.tex
+\subsection{幂零群和可解群}\label{sec:nilpotent-and-solvable-groups}
+
+% 来源目录：../../NotePhotos/BaiduSyncdisk/algebra/2.7/（相对于本科目目录）。
+% 共 9 张照片，覆盖 2.7.1--2.7.28、另页证明及紫笔旁注；文件名编号不是原稿页码。
+% 另页证明按对应条目归位；原稿仅有提示或教材指引的部分不擅自补成完整证明。
+
+% 来源：微信图片_20261129114515_99_215.jpg，节首、2.7.1--2.7.5。
+\begin{purplenote}
+本节研究这两类群，是为了探究什么样的有限群会满足以下三个条件：
+\begin{enumerate}[label=(\arabic*)]
+  \item 群 $G$ 是它的 Sylow 子群的直积；
+  \item 若 $m\mid |G|$，则 $G$ 有一个阶为 $m$ 的子群；
+  \item 若 $|G|=mn$ 且 $(m,n)=1$，则 $G$ 有一个阶为 $m$ 的子群。
+\end{enumerate}
+易知 (1)$\Rightarrow$(2)$\Rightarrow$(3)，而 (2)、(3) 可以看成第一 Sylow 定理的变种。
+所有有限阿贝尔群都满足 (1)，所有有限 $p$-群也都满足 (1)。另一方面，$A_4$ 满足 (3) 但不满足 (2)，$S_3$ 满足 (2) 但不满足 (1)。
+本节将把目光聚焦于那些满足 (1) 和 (3) 的群。
+\end{purplenote}
+
+\begin{proposition}\label{prop:upper-central-series}
+设 $G$ 是一个群。由推论~\ref{cor:inner-automorphisms-center-kernel} 第 (2) 条，$C(G)\trianglelefteq G$。
+令 $C_0(G)=\langle e\rangle$、$C_1(G)=C(G)$，记自然满同态
+\[
+  \pi_i:G\longrightarrow G/C_i(G),\qquad
+  C_{i+1}(G)=\pi_i^{-1}\bigl(C(G/C_i(G))\bigr).
+\]
+则
+\[
+  \langle e\rangle=C_0(G)\leq C_1(G)\leq C_2(G)\leq\cdots
+    \leq C_i(G)\leq\cdots,
+  \qquad C_i(G)\trianglelefteq G.
+\]
+\end{proposition}
+
+\begin{purplenote}
+上述序列称为 $G$ 的\textbf{上升中心序列}。由 $C_i(G)\trianglelefteq G$，也有 $C_i(G)\trianglelefteq C_{i+1}(G)$。
+\end{purplenote}
+
+% 来源：微信图片_20261129114520_100_215.jpg，2.7.1 的另页证明。
+% 整理：将归纳假设中误写的 C_k 按量词统一为 C_i；子群包含一律用非严格包含号。
+\begin{proof}
+对指标用归纳法。$C_0(G)=\langle e\rangle\leq C_1(G)=C(G)$，且 $C_1(G)\trianglelefteq G$。
+假设已得 $C_0(G)\leq\cdots\leq C_k(G)$，且各项均为 $G$ 的正规子群。
+由于 $C(G/C_k(G))$ 是商群的子群，其原像 $C_{k+1}(G)$ 首先是 $G$ 的子群。
+又有
+\[
+  \pi_k(C_k(G))=\{C_k(G)\}\subseteq C(G/C_k(G)),
+\]
+故 $C_k(G)\leq C_{k+1}(G)$。
+若 $x\in C_{k+1}(G)$、$g\in G$，则 $xC_k(G)\in C(G/C_k(G))$，所以
+\[
+  \pi_k(gxg^{-1})
+    =(gC_k(G))(xC_k(G))(g^{-1}C_k(G))
+    =xC_k(G)\in C(G/C_k(G)).
+\]
+从而 $gxg^{-1}\in C_{k+1}(G)$，即 $C_{k+1}(G)\trianglelefteq G$。
+\end{proof}
+
+% 来源：微信图片_20261129114515_99_215.jpg。
+\begin{definition}[幂零群]\label{def:nilpotent-group}
+一个群 $G$ 称为\textbf{幂零群}，当且仅当存在 $n\in\mathbb N$ 使得 $C_n(G)=G$。
+\end{definition}
+
+\begin{purplenote}
+由于所有阿贝尔群都有 $G=C(G)=C_1(G)$，故阿贝尔群都是幂零群。
+\end{purplenote}
+
+\begin{theorem}\label{thm:finite-p-groups-nilpotent}
+所有有限 $p$-群都是幂零群。
+\end{theorem}
+
+% 来源：微信图片_20261129114520_100_215.jpg，2.7.3 的另页证明。
+% 整理：中心非平凡的结论只用于 G/C_k(G) 非平凡的情形，避免用于平凡商群。
+\begin{proof}
+由于 $G$ 是有限 $p$-群，各 $C_k(G)$ 及 $G/C_k(G)$ 也都是有限 $p$-群。
+只要 $C_k(G)\neq G$，商群 $G/C_k(G)$ 就非平凡。
+由推论~\ref{cor:nontrivial-finite-p-group-center}，其中心至少有两个元素，故
+\[
+  C_k(G)\lneq C_{k+1}(G).
+\]
+由于 $G$ 有限，严格上升不能一直继续，因而存在 $n$ 使得 $C_n(G)=G$。
+\end{proof}
+
+% 来源：微信图片_20261129114515_99_215.jpg。
+\begin{theorem}\label{thm:finite-products-nilpotent}
+有限个幂零群的直积也是幂零群。
+\end{theorem}
+
+% 来源：微信图片_20261129114520_100_215.jpg，2.7.4 的另页证明。
+% 2026-12-05 根据用户校对修订：psi 来自推论 1.8.12，再用归纳假设识别商群；
+% 恢复原稿“坐标投影的直积 -> 商群同构 -> 归纳假设”的链路，不另以第一同构定理替代。
+\begin{proof}
+由于 $H\times K\times L\cong(H\times K)\times L$，只需证明两个幂零群 $H,K$ 的直积是幂零群。
+先证对所有 $i\geq0$，
+\[
+  C_i(H\times K)=C_i(H)\times C_i(K).
+\]
+$i=0$ 时显然成立；$i=1$ 时，由中心的定义可知
+\[
+  C_1(H\times K)=C(H\times K)=C(H)\times C(K).
+\]
+假设等式对 $i$ 成立。令
+\[
+  \pi:H\times K\longrightarrow(H\times K)/C_i(H\times K),
+\]
+并令 $\pi_H:H\to H/C_i(H)$、$\pi_K:K\to K/C_i(K)$ 为自然满同态。
+由推论~\ref{cor:quotient-direct-products} 第 (1) 条，得到标准同构
+\[
+  \psi:H/C_i(H)\times K/C_i(K)
+       \longrightarrow(H\times K)/(C_i(H)\times C_i(K)),
+\]
+其具体公式为
+\[
+  \psi\bigl(hC_i(H),kC_i(K)\bigr)
+    =(h,k)(C_i(H)\times C_i(K)).
+\]
+再由归纳假设 $C_i(H)\times C_i(K)=C_i(H\times K)$，将右端商群识别为 $(H\times K)/C_i(H\times K)$。
+由上述具体公式可验证下图交换：
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+  H\times K \arrow[r,"\pi_H\times\pi_K"] \arrow[d,"\pi"']
+    & H/C_i(H)\times K/C_i(K) \arrow[d,"\psi","\cong"'] \\
+  (H\times K)/C_i(H\times K) \arrow[r,equal,"\text{归纳假设}"']
+    & (H\times K)/(C_i(H)\times C_i(K))
+\end{tikzcd}
+\]
+因此，作上述识别后，$\psi\circ(\pi_H\times\pi_K)=\pi$。
+同构保持中心，且直积的中心为中心的直积，故
+\begin{align*}
+  C_{i+1}(H\times K)
+    &=\pi^{-1}\bigl(C((H\times K)/C_i(H\times K))\bigr)\\
+    &=(\pi_H\times\pi_K)^{-1}\!\left(
+       \psi^{-1}\bigl(C((H\times K)/C_i(H\times K))\bigr)\right)\\
+    &=(\pi_H\times\pi_K)^{-1}
+       \bigl(C(H/C_i(H)\times K/C_i(K))\bigr)\\
+    &=(\pi_H\times\pi_K)^{-1}
+       \bigl(C(H/C_i(H))\times C(K/C_i(K))\bigr)\\
+    &=\pi_H^{-1}\bigl(C(H/C_i(H))\bigr)
+       \times\pi_K^{-1}\bigl(C(K/C_i(K))\bigr)\\
+    &=C_{i+1}(H)\times C_{i+1}(K).
+\end{align*}
+因此等式对每个 $i$ 成立。取充分大的 $n$，使 $C_n(H)=H$、$C_n(K)=K$，即得 $C_n(H\times K)=H\times K$。
+\end{proof}
+
+% 来源：微信图片_20261129114515_99_215.jpg，2.7.5 及紫笔思路。
+\begin{lemma}\label{lem:nilpotent-normalizer-condition}
+设 $G$ 是一个幂零群，$H$ 是 $G$ 的一个非平凡真子群，则 $H$ 是其正规子 $N_G(H)$ 的非平凡真子群。
+\end{lemma}
+
+% 2026-12-05 根据用户纠正原稿并补证：取最大的非负整数 n 使 C_n(G)≤H，
+% 不再假设 H≤C_{n+1}(G)；补明最大元存在及 a、a^{-1} 两侧共轭给出正规子的等号。
+\begin{purpleproof}
+由于 $G$ 幂零，可取 $m$ 使 $C_m(G)=G$。
+又 $C_0(G)=\langle e\rangle\leq H$，而 $j\geq m$ 时 $C_j(G)=G\nleq H$，
+故存在最大的非负整数 $n$ 使 $C_n(G)\leq H$。
+由 $n$ 的最大性，$C_{n+1}(G)\nleq H$，因此可取 $a\in C_{n+1}(G)\setminus H$。
+由上升中心序列的定义，$aC_n(G)\in C(G/C_n(G))$。
+于是，对任意 $h\in H$，有
+\[
+  aha^{-1}h^{-1}\in C_n(G)\leq H,
+  \qquad aha^{-1}\in H,
+\]
+故 $aHa^{-1}\leq H$。
+% 2026-12-05 根据后续讨论新增备注，区别于原稿：单向包含与共轭同构不是无限群情形下等号的依据。
+\textbf{讨论备注（非原稿）：}
+单凭此包含及共轭同构，对于一般无限子群不能推出等号、断言 $a\in N_G(H)$。
+本引理未假设 $H$ 有限，还须利用中心序列条件说明反向包含。
+\par
+同理，因 $a^{-1}\in C_{n+1}(G)$，也有 $a^{-1}Ha\leq H$，从而 $aHa^{-1}=H$。
+这说明 $a\in N_G(H)$；结合 $a\notin H$，即得 $H\lneq N_G(H)$。
+\end{purpleproof}
+
+% 来源：微信图片_20261129114524_101_215.jpg，2.7.6--2.7.12。
+\begin{proposition}\label{prop:finite-nilpotent-sylow-product}
+一个有限群是幂零群，当且仅当它是其 Sylow 子群的直积。
+\end{proposition}
+
+% 来源：微信图片_20261129114528_102_215.jpg，2.7.6 的另页证明。
+% 整理：原稿交子群写空集，此处按单位子群排写；将元素的幂指数统一为 a_i，避免与 Sylow 子群名混用。
+\begin{proof}
+充分性由定理~\ref{thm:finite-p-groups-nilpotent} 和定理~\ref{thm:finite-products-nilpotent} 直接得到。
+下证必要性。设 $G$ 是有限幂零群，对任意质数 $p\mid |G|$，取一个 Sylow $p$-子群 $P$。
+若 $P=G$，则结论显然。否则 $P$ 是 $G$ 的非平凡真子群，由引理~\ref{lem:nilpotent-normalizer-condition}，
+\[
+  P\lneq N_G(P).
+\]
+由定理~\ref{thm:sylow-normalizer-self-normalizing}，
+\[
+  N_G(N_G(P))=N_G(P).
+\]
+若 $N_G(P)\neq G$，再次应用引理~\ref{lem:nilpotent-normalizer-condition} 就会产生矛盾。
+故 $N_G(P)=G$，即 $P\trianglelefteq G$，所以 $P$ 是 $G$ 中唯一的 Sylow $p$-子群。
+
+设 $|G|=p_1^{n_1}\cdots p_k^{n_k}$，相应的 Sylow 子群为 $P_1,\ldots,P_k$。
+各 $P_i\trianglelefteq G$；当 $i\neq j$ 时，$P_i\cap P_j=\langle e\rangle$，故 $P_i$ 中的元素与 $P_j$ 中的元素可交换。
+于是 $P_1\cdots P_k$ 中的元素具有唯一表达式
+\[
+  x_1\cdots x_k,\qquad x_i\in P_i.
+\]
+特别地，
+\[
+  P_i\cap\langle P_1\cup\cdots\cup P_{i-1}\cup P_{i+1}\cup\cdots\cup P_k\rangle
+    =\langle e\rangle.
+\]
+从而 $P_1\cdots P_k=P_1\times\cdots\times P_k$。
+又因该直积的阶为 $|G|$，故 $G=P_1\times\cdots\times P_k$。
+\end{proof}
+
+\begin{purplenote}
+上述证明的关键是得到 $N_G(P)=G$。
+\end{purplenote}
+
+% 来源：微信图片_20261129114524_101_215.jpg。
+\begin{corollary}\label{cor:finite-nilpotent-subgroups-all-orders}
+若 $G$ 是一个有限幂零群且正整数 $m\mid |G|$，则 $G$ 有一个阶为 $m$ 的子群。
+\end{corollary}
+
+% 来源：微信图片_20261129114524_101_215.jpg。
+\begin{definition}[交换子群]\label{def:commutator-subgroup}
+设 $G$ 是一个群，由集合
+\[
+  \{aba^{-1}b^{-1}\mid a,b\in G\}
+\]
+生成的 $G$ 的子群称为 $G$ 的\textbf{交换子群}，记为 $G'$。
+元素 $aba^{-1}b^{-1}$（$a,b\in G$）称为 $G$ 的\textbf{交换子}。
+\end{definition}
+
+\begin{purplenote}
+由于交换子只是 $G'$ 的生成元，故 $G'$ 中可能包含不是单个交换子的元素。
+特别地，$G$ 是阿贝尔群当且仅当 $G'=\langle e\rangle$，所以 $G'$ 提供了一种衡量 $G$ 距离阿贝尔群有多远的“度量”。
+\end{purplenote}
+
+\begin{theorem}\label{thm:commutator-subgroup-abelian-quotient}
+设 $G$ 是一个群，则 $G'\trianglelefteq G$，且 $G/G'$ 是阿贝尔群。
+若 $N\trianglelefteq G$，则 $G/N$ 是阿贝尔群当且仅当 $G'\leq N$。
+\end{theorem}
+
+\begin{purplenote}
+下面的证明利用共轭作用，提供了另一种证明子群正规性的方法。
+\end{purplenote}
+
+% 来源：微信图片_20261129114528_102_215.jpg，2.7.9 的另页证明。
+\begin{proof}
+对于任意自同态 $f:G\to G$，有
+\[
+  f(aba^{-1}b^{-1})=f(a)f(b)f(a)^{-1}f(b)^{-1}\in G',
+\]
+从而 $f(G')\leq G'$。
+考虑由任意 $g\in G$ 诱导的内同构 $x\mapsto gxg^{-1}$，即得 $G'\trianglelefteq G$。
+又由于 $aba^{-1}b^{-1}\in G'$，有
+\[
+  aba^{-1}b^{-1}G'=G',\qquad abG'=baG',
+\]
+即 $(aG')(bG')=(bG')(aG')$，所以 $G/G'$ 是阿贝尔群。
+对于 $N\trianglelefteq G$，同样有
+\[
+  G/N\text{ 为阿贝尔群}
+    \ \Longleftrightarrow\ 
+  aba^{-1}b^{-1}\in N\quad(\forall a,b\in G)
+    \ \Longleftrightarrow\ G'\leq N.
+\]
+\end{proof}
+
+% 来源：微信图片_20261129114524_101_215.jpg。
+\begin{definition}[换位子群]\label{def:derived-series}
+设 $G$ 是群，令 $G^{(1)}=G'$，对每个 $i\geq2$，定义
+\[
+  G^{(i)}=(G^{(i-1)})'.
+\]
+称 $G^{(i)}$ 为 $G$ 的\textbf{第 $i$ 个换位子群}。这样得到子群列
+\[
+  G\geq G^{(1)}\geq G^{(2)}\geq\cdots,
+\]
+其中每一项都是前一项的正规子群。
+\end{definition}
+
+\begin{purplenote}
+实际上，由后面的命题~\ref{prop:derived-subgroups-fully-invariant} 可知，对所有 $i$ 都有 $G^{(i)}\trianglelefteq G$。
+\end{purplenote}
+
+\begin{definition}[可解群]\label{def:solvable-group}
+一个群 $G$ 是\textbf{可解群}，当且仅当存在 $n\in\mathbb N^*$ 使 $G^{(n)}=\langle e\rangle$。
+\end{definition}
+
+\begin{purplenote}
+由定义易知阿贝尔群都是可解群。
+\end{purplenote}
+
+\begin{proposition}\label{prop:nilpotent-implies-solvable}
+所有幂零群都是可解群。
+\end{proposition}
+
+\begin{purplenote}
+证明的关键是得到 $C_i(G)'\leq C_{i-1}(G)$。
+\end{purplenote}
+
+% 来源：微信图片_20261129114528_102_215.jpg，2.7.12 的另页证明要点。
+\begin{proof}[证明要点]
+由定义，
+\[
+  C_i(G)/C_{i-1}(G)=C(G/C_{i-1}(G))
+\]
+是阿贝尔群。因此，由定理~\ref{thm:commutator-subgroup-abelian-quotient}，
+\[
+  C_i(G)'\leq C_{i-1}(G).
+\]
+\end{proof}
+
+% 来源：微信图片_20261129114532_103_215.jpg，2.7.13--2.7.17。
+\begin{theorem}\label{thm:solvable-subgroups-images-extensions}
+\begin{enumerate}[label=(\arabic*)]
+  \item 可解群的任意子群都是可解群；可解群在任意群同态下的像也是可解群。
+  \item 若 $N\trianglelefteq G$，且 $N$ 和 $G/N$ 都是可解群，则 $G$ 也是可解群。
+\end{enumerate}
+\end{theorem}
+
+% 整理：原稿从 G^{(n)}≤N 直接写 G^{(n+k)}=N^{(k)}=〈e〉；补出中间包含，解释终值相等的依据。
+\begin{purpleproof}
+(1) 只需注意：若 $H\leq G$，则 $H^{(i)}\leq G^{(i)}$ 对每个 $i$ 成立。
+同时，若 $f:G\to H$ 是群同态，则 $f(G')\leq H'$；若 $f$ 是满同态，则 $f(G')=H'$，特别的$f(G')=f(G)'$。
+
+(2) 令 $\pi:G\to G/N$ 为自然满同态。由于 $G/N$ 可解，可取 $n$ 使
+\[
+  \pi(G^{(n)})=(G/N)^{(n)}=\langle e\rangle,
+\]
+因而 $G^{(n)}\leq\ker\pi=N$。再取 $k$ 使 $N^{(k)}=\langle e\rangle$。
+对上述包含关系取第 $k$ 个换位子群，得到
+\[
+  G^{(n+k)}=(G^{(n)})^{(k)}\leq N^{(k)}=\langle e\rangle,
+\]
+故 $G^{(n+k)}=\langle e\rangle$，即 $G$ 可解。
+\end{purpleproof}
+
+\begin{corollary}\label{cor:symmetric-groups-not-solvable}
+若 $n\geq5$，则对称群 $S_n$ 不是可解群。
+\end{corollary}
+
+% 整理：原稿开头的 G 按后文统一为 S_n；A_n 非阿贝尔的事实用来排除 A_n'=〈e〉。
+\begin{purpleproof}
+若 $S_n$ 是可解群，由定理~\ref{thm:solvable-subgroups-images-extensions} 第 (1) 条知 $A_n$ 也是可解群。
+但 $A_n'\trianglelefteq A_n$，而 $n\geq5$ 时，$A_n$ 是非阿贝尔简单群（见定理~\ref{thm:alternating-simple}），
+故 $A_n'\neq\langle e\rangle$，只能有 $A_n'=A_n$。
+从而对每个 $m$ 都有 $A_n^{(m)}=A_n\neq\langle e\rangle$，矛盾。
+\end{purpleproof}
+
+\begin{purplenote}
+下面的探讨是为了证明有限可解群的广义 Sylow 定理。
+\end{purplenote}
+
+\begin{definition}[特征子群、全不变子群与最小正规子群]\label{def:characteristic-fully-invariant-minimal-normal}
+设 $H$ 是群 $G$ 的子群。若对每个自同构 $f:G\to G$ 都有 $f(H)\leq H$，则称 $H$ 是 $G$ 的\textbf{特征子群}；
+若对每个自同态 $f:G\to G$ 都有 $f(H)\leq H$，则称 $H$ 是 $G$ 的\textbf{全不变子群}。
+
+若 $K$ 是 $G$ 的一个非平凡正规子群，且 $K$ 的非平凡真子群中没有 $G$ 的正规子群，则称 $K$ 是 $G$ 的一个\textbf{最小正规子群}。
+\end{definition}
+
+\begin{purplenote}
+最小正规子群不一定是真子群。
+\end{purplenote}
+
+\begin{lemma}\label{lem:characteristic-sylow-minimal-normal-solvable}
+设 $G$ 是一个有限群，$N\trianglelefteq G$，$H\leq G$。
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $H$ 是 $N$ 的特征子群，则 $H\trianglelefteq G$；
+  \item $G$ 的任意一个正规 Sylow $p$-子群都是 $G$ 的全不变子群；
+  \item 若 $G$ 是可解群，且 $N$ 是 $G$ 的一个最小正规子群，则 $N$ 是一个阿贝尔 $p$-群，其中 $p$ 为质数。
+\end{enumerate}
+\end{lemma}
+
+\begin{purplenote}
+第 (3) 条中，$N'$ 是 $N$ 的全不变子群，进而可得 $N'=\langle e\rangle$。
+\end{purplenote}
+
+\begin{theorem}[P. Hall]\label{thm:hall-subgroups-solvable}
+设 $G$ 是一个有限可解群，且 $|G|=mn$、$(m,n)=1$，则：
+\begin{enumerate}[label=(\arabic*)]
+  \item $G$ 包含一个阶为 $m$ 的子群；
+  \item $G$ 中任意两个阶为 $m$ 的子群是共轭的；
+  \item $G$ 中任意一个阶为 $k$ 的子群，只要 $k\mid m$，就包含在 $G$ 的某个阶为 $m$ 的子群中。
+\end{enumerate}
+\end{theorem}
+
+\begin{purplenote}
+原稿注明：证明较长，见教材第 104 页。
+\end{purplenote}
+
+% 来源：微信图片_20261129114536_104_215.jpg，2.7.18--2.7.22 及紫笔提示。
+下面是一些补充性质。
+
+\begin{proposition}\label{prop:commutator-identities}
+设 $G$ 是一个群，对 $a,b\in G$，用 $[a,b]$ 表示交换子 $aba^{-1}b^{-1}$。
+则对任意 $a,b,c\in G$，有
+\[
+  [ab,c]=a[b,c]a^{-1}[a,c],\qquad [a,b]^{-1}=[b,a].
+\]
+\end{proposition}
+
+\begin{proof}
+直接展开即可。
+\end{proof}
+
+\begin{proposition}\label{prop:commutator-subgroup-pair-properties}
+若 $H\leq G$、$K\leq G$，记
+\[
+  (H,K)=\langle\{hkh^{-1}k^{-1}\mid h\in H,\ k\in K\}\rangle.
+\]
+这是 $G$ 的子群，并且：
+\begin{enumerate}[label=(\arabic*)]
+  \item $(H,K)\trianglelefteq H\vee K$；
+  \item 若 $(H,G')=\langle e\rangle$，则 $(H',G)=\langle e\rangle$；
+  \item $H\trianglelefteq G$ 当且仅当 $(H,G)\leq H$；
+  \item 若 $K\trianglelefteq G$ 且 $K\leq H$，则 $H/K\leq C(G/K)$ 当且仅当 $(H,G)\leq K$。
+\end{enumerate}
+\end{proposition}
+
+% 来源：微信图片_20261129114540_105_215.jpg，2.7.19(1)、(2) 的另页证明。
+% 整理：给原稿中“先证生成元的共轭”补足逆元仍属 H、K 的连接；(2) 按原稿顺序展开，未另换证明。
+\begin{proof}[第 (1)、(2) 条的证明]
+(1) 为说明 $(H,K)\trianglelefteq H\vee K$，只需证明对任意 $h,\widetilde h\in H$、$k,\widetilde k\in K$，都有
+\[
+  h[\widetilde h,\widetilde k]h^{-1}\in(H,K),\qquad
+  k[\widetilde h,\widetilde k]k^{-1}\in(H,K).
+\]
+由命题~\ref{prop:commutator-identities}，
+\[
+  h[\widetilde h,\widetilde k]h^{-1}
+    =[h\widetilde h,\widetilde k]\,[h,\widetilde k]^{-1}\in(H,K).
+\]
+又因 $[h,k]^{-1}=[k,h]$，有 $(H,K)=(K,H)$，从而同样可得
+\[
+  k[\widetilde h,\widetilde k]k^{-1}
+    =\bigl(k[\widetilde k,\widetilde h]k^{-1}\bigr)^{-1}
+    \in(K,H)=(H,K).
+\]
+综上结论成立。
+
+(2) 由条件知，$H$ 中的每个元素都与 $G'$ 中的每个元素交换。因此，对任意 $h\in H$、$g_1,g_2\in G$，
+\[
+  h[g_1,g_2]h^{-1}=[g_1,g_2].
+\]
+由命题~\ref{prop:commutator-identities}，
+\[
+  [hg_1,g_2]=[g_1,g_2][h,g_2].
+\]
+特别地，令 $g_1=h^{-1}$，得
+\[
+  e=[hh^{-1},g]=[h^{-1},g][h,g].
+\]
+目标是对任意 $h_1,h_2\in H$、$g\in G$ 证明 $[[h_1,h_2],g]=e$。
+按上面的等式逐次展开，有
+\begin{align*}
+  [[h_1,h_2],g]
+    &=[h_1h_2h_1^{-1}h_2^{-1},g]\\
+    &=[h_2h_1^{-1}h_2^{-1},g][h_1,g]\\
+    &=[h_2^{-1},g][h_1^{-1},g][h_2,g][h_1,g]\\
+    &=[h_2^{-1},g][g,h_1][h_2,g][h_1,g]\\
+    &=[h_2^{-1},g]\,gh_1g^{-1}h_1^{-1}[h_2,g]h_1gh_1^{-1}g^{-1}.
+\end{align*}
+注意 $h_1^{-1}[h_2,g]h_1=[h_2,g]$，而
+\begin{align*}
+  h_1g^{-1}[h_2,g]gh_1^{-1}
+    &=h_1(g^{-1}h_2gh_2^{-1})h_1^{-1}\\
+    &=h_1[g^{-1},h_2]h_1^{-1}\\
+    &=[g^{-1},h_2]=g^{-1}[h_2,g]g.
+\end{align*}
+因此，前式化为
+\[
+  [[h_1,h_2],g]=[h_2^{-1},g][h_2,g]=e.
+\]
+故 $H'$ 的所有生成元均与 $G$ 中每个元素交换，即 $(H',G)=\langle e\rangle$。
+\end{proof}
+
+% 来源：微信图片_20261129114536_104_215.jpg。
+\begin{proposition}\label{prop:lower-central-series-nilpotence}
+沿用命题~\ref{prop:commutator-subgroup-pair-properties} 的记号，定义 $G$ 的子群列
+\[
+  \gamma_1(G)=G,\qquad \gamma_2(G)=(G,G),\qquad
+  \gamma_i(G)=(\gamma_{i-1}(G),G)\quad(i\geq2).
+\]
+则 $G$ 是幂零群，当且仅当存在 $m\in\mathbb N^*$ 使得 $\gamma_m(G)=\langle e\rangle$。
+\end{proposition}
+
+\begin{purplenote}
+原稿提示：必要性用 $(G,C_i(G))\leq C_{i-1}(G)$。
+充分性用
+\[
+  \gamma_{i-1}(G)/\gamma_i(G)\leq C(G/\gamma_i(G)).
+\]
+记 $\pi_{\gamma_i}:G\to G/\gamma_i(G)$，并令
+\[
+  B_{i-1}=\pi_{\gamma_i}^{-1}\bigl(C(G/\gamma_i(G))\bigr),
+\]
+则 $\gamma_{i-1}(G)\leq B_{i-1}$。从 $\gamma_m(G)=C_0(G)=\langle e\rangle$和$\gamma_{m-1}(G)\leq C_1(G)$ 出发，可以推出
+\[
+  \gamma_{m-2}(G)\leq B_{m-2}\leq C_2(G),\quad\ldots
+\]
+依次下去记得结论。
+\end{purplenote}
+
+\begin{proposition}\label{prop:nilpotent-subgroups-quotients}
+幂零群的任意子群都是幂零群，幂零群的任意商群也是幂零群。
+\end{proposition}
+
+\begin{purplenote}
+证明可用命题~\ref{prop:lower-central-series-nilpotence} 的充要条件；对于商群，利用自然满同态 $\pi:G\to G/N$ 下的等式
+\[
+  \pi(\gamma_n(G))=\gamma_n(G/N).
+\]
+\end{purplenote}
+
+\begin{proposition}\label{prop:nilpotent-normal-subgroup-meets-center}
+若 $N$ 是一个幂零群 $G$ 的非平凡正规子群，则 $N\cap C(G)\neq\langle e\rangle$。
+\end{proposition}
+
+% 2026-12-06 根据讨论替换原证明：原稿的相邻 gamma 项夹层假设一般不成立；
+% 改用命题 2.7.20，取 N 与下降中心序列最后一个非平凡的交，再利用 N 的正规性消去交换子。
+\begin{purpleproof}
+由命题~\ref{prop:lower-central-series-nilpotence}，存在 $m$ 使 $\gamma_m(G)=\langle e\rangle$。
+由于 $\gamma_1(G)=G$，有 $N\cap \gamma_1(G)=N\neq\langle e\rangle$，而 $N\cap \gamma_m(G)=\langle e\rangle$。
+故可取最大的 $n\geq1$，使 $N\cap \gamma_n(G)\neq\langle e\rangle$。此时
+\[
+  N\cap\gamma_{n+1}(G)=\langle e\rangle.
+\]
+选取 $e\neq a\in N\cap\gamma_n(G)$。对任意 $g\in G$，由 $a\in\gamma_n(G)$ 得
+\[
+  [a,g]\in(\gamma_n(G),G)=\gamma_{n+1}(G).
+\]
+另一方面，由 $a\in N$ 且 $N\trianglelefteq G$，同一个交换子也属于 $N$，因而
+\[
+  [a,g]\in N\cap\gamma_{n+1}(G)=\langle e\rangle.
+\]
+所以 $a$ 与 $G$ 中所有元素交换，即 $a\in C(G)$。
+结合 $a\in N$ 且 $a\neq e$，得到 $N\cap C(G)\neq\langle e\rangle$。
+\end{purpleproof}
+
+% 来源：微信图片_20261129114543_106_215.jpg，2.7.23--2.7.28 及紫笔证明。
+\begin{proposition}\label{prop:derived-subgroups-fully-invariant}
+若 $G$ 是一个群，则它的第 $i$ 个换位子群 $G^{(i)}$ 是 $G$ 的全不变子群。
+因此，对所有 $i$ 都有 $G^{(i)}\trianglelefteq G$。
+\end{proposition}
+
+\begin{purplenote}
+这一结论对 $G$ 没有有限性等附加限制，故对任意群都成立。
+\end{purplenote}
+
+% 来源：微信图片_20261129114547_107_215.jpg，2.7.23 的另页证明。
+\begin{proof}
+对 $i$ 用归纳法。$i=1$ 时，对任意自同态 $f:G\to G$，
+\begin{align*}
+  f(G')
+    &=\langle\{f(aba^{-1}b^{-1})\mid a,b\in G\}\rangle\\
+    &=\langle\{f(a)f(b)f(a)^{-1}f(b)^{-1}\mid a,b\in G\}\rangle
+      \leq G'.
+\end{align*}
+故 $G^{(1)}=G'$ 是 $G$ 的全不变子群。
+假设结论对 $i=k$ 成立。任取自同态 $g:G\to G$，有 $g(G^{(k)})\leq G^{(k)}$，于是
+\begin{align*}
+  g(G^{(k+1)})
+    &=\langle\{g(aba^{-1}b^{-1})\mid a,b\in G^{(k)}\}\rangle\\
+    &=\langle\{g(a)g(b)g(a)^{-1}g(b)^{-1}\mid a,b\in G^{(k)}\}\rangle
+      \leq G^{(k+1)}.
+\end{align*}
+故结论对 $k+1$ 也成立。
+\end{proof}
+
+% 来源：微信图片_20261129114543_106_215.jpg。
+\begin{proposition}\label{prop:solvable-normal-abelian-or-perfect-subgroup}
+一个非平凡的有限可解群 $G$ 包含一个非平凡的正规阿贝尔子群。
+若 $G$ 是有限不可解群，则 $G$ 包含一个正规子群 $H$ 满足 $H'=H$。
+\end{proposition}
+
+% 来源：微信图片_20261129114547_107_215.jpg，2.7.24 的另页证明。
+% 整理：取最后一个非平凡换位子群时，边界记号 G^{(0)}=G 由原稿序列首项明确。
+\begin{proof}
+前半段也可直接利用引理~\ref{lem:characteristic-sylow-minimal-normal-solvable} 第 (3) 条，这里给出原稿的另一思路。
+约定 $G^{(0)}=G$。由于 $G$ 非平凡且可解，可取 $m\geq1$，使
+\[
+  G^{(m)}=\langle e\rangle,\qquad G^{(m-1)}\neq\langle e\rangle.
+\]
+取 $H=G^{(m-1)}$，则 $H$ 是非平凡阿贝尔群，且由命题~\ref{prop:derived-subgroups-fully-invariant} 得 $H\trianglelefteq G$。
+
+对于后半段，$G$ 有限，所以子群数也有限；序列
+\[
+  G\geq G^{(1)}\geq G^{(2)}\geq\cdots
+\]
+不可能一直严格递降，故存在 $m$ 使 $G^{(m)}=G^{(m+1)}=\cdots$。
+取 $H=G^{(m)}$，即有 $H'=H$。
+\end{proof}
+
+% 来源：微信图片_20261129114543_106_215.jpg。
+\begin{proposition}\label{prop:center-characteristic-not-fully-invariant}
+对任意群 $G$，中心 $C(G)$ 一定是 $G$ 的特征子群，但不一定是全不变子群。
+\end{proposition}
+
+% 来源：微信图片_20261129114547_107_215.jpg，2.7.25 的另页证明及反例构造。
+% 整理：保留“投影、同态、嵌入”的构造，将原稿划去的中间对象改排为实际定义的映射。
+\begin{proof}
+前半段由中心的定义显然成立。下面构造后半段的反例。
+要构造 $C(G)\neq\langle e\rangle$ 的非阿贝尔群，一个常见方式是取非阿贝尔群与阿贝尔群的直积。
+例如，取
+\[
+  G=S_3\times\mathbb Z_2,\qquad C(G)=\langle e\rangle\times\mathbb Z_2.
+\]
+现在寻找一个自同态，使 $(e,\overline1)$ 的像不在中心里。
+因为同态像的阶整除原元素的阶 $2$，可以考虑将其映为 $((1\,2),\overline0)$。
+完整的映射可以通过先取投影、再取同态、最后嵌入来构造：
+\[
+  S_3\times\mathbb Z_2
+    \xrightarrow{\ \pi\ }\mathbb Z_2
+    \xrightarrow{\ f\ }S_3
+    \xrightarrow{\ \iota\ }S_3\times\mathbb Z_2,
+\]
+其中 $\pi(a,\overline b)=\overline b$，$f(\overline b)=(1\,2)^b$，$\iota(a)=(a,\overline0)$。
+于是其复合为自同态
+\[
+  F(a,\overline b)=((1\,2)^b,\overline0),
+\]
+而 $F(e,\overline1)=((1\,2),\overline0)\notin C(G)$，故中心不一定是全不变子群。
+\end{proof}
+
+% 来源：微信图片_20261129114543_106_215.jpg。
+\begin{proposition}\label{prop:abelian-p-torsion-fully-invariant}
+若 $G$ 是一个阿贝尔 $p$-群，则子群 $G[p]$ 是 $G$ 的全不变子群。
+\end{proposition}
+
+\begin{proposition}\label{prop:direct-product-commutator-and-center}
+若 $G=G_1\times G_2\times\cdots\times G_n$，则
+\begin{enumerate}[label=(\arabic*)]
+  \item $G'=G_1'\times G_2'\times\cdots\times G_n'$；
+  \item $C(G)=C(G_1)\times C(G_2)\times\cdots\times C(G_n)$。
+\end{enumerate}
+\end{proposition}
+
+% 措辞整理：原稿“所含元素都是素数”按上下文明确为“非单位元素均为素数阶”；不把单位元计入。
+\begin{proposition}\label{prop:minimal-normal-finite-nilpotent-central-prime-order}
+若 $G$ 是一个有限幂零群，则 $G$ 的每个最小正规子群都包含在 $C(G)$ 中，且其中非单位元素均为素数阶。
+\end{proposition}
+
+% 本紫笔证明按原稿只整理到包含于中心；素数阶部分未另加完整证明。
+\begin{purpleproof}[包含于中心的证明]
+由于 $G$ 是有限幂零群，由命题~\ref{prop:finite-nilpotent-sylow-product} 可写
+\[
+  G=P_1\times\cdots\times P_k,
+\]
+其中 $P_i$ 为 Sylow $p_i$-子群。
+设 $N$ 是 $G$ 的一个最小正规子群。
+由命题~\ref{prop:nilpotent-implies-solvable} 及引理~\ref{lem:characteristic-sylow-minimal-normal-solvable} 第 (3) 条，$N$ 是一个阿贝尔 $p$-群，
+故 $N\leq P_i$ 对某个 $i$ 成立。
+由 $N\trianglelefteq G$ 得 $N\trianglelefteq P_i$。$P_i$ 也是幂零群，由命题~\ref{prop:nilpotent-normal-subgroup-meets-center}，
+\[
+  N\cap C(P_i)\neq\langle e\rangle.
+\]
+又有 $N\cap C(P_i)\trianglelefteq G$，由 $N$ 的最小性得 $N\leq C(P_i)$。
+而由命题~\ref{prop:direct-product-commutator-and-center}，
+\[
+  C(G)=C(P_1)\times\cdots\times C(P_k),
+\]
+故 $N\leq C(P_i)\leq C(G)$。
+\end{purpleproof}

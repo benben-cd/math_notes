@@ -1,0 +1,381 @@
+% !TeX root = ../main.tex
+\subsection{正规和次正规序列}\label{sec:normal-and-subnormal-series}
+
+% 来源目录：../../NotePhotos/BaiduSyncdisk/algebra/2.8/（相对于本科目目录）。
+% 共 4 张照片，覆盖 2.8.1--2.8.20、证明、紫笔说明及习题提示；文件名编号不是原稿页码。
+% 保留原稿的证明范围，不把“见教材”或仅有提示的条目另补成长篇证明。
+
+% 来源：微信图片_20261206111503_89_26.jpg，节首、2.8.1--2.8.4 及紫笔说明。
+\begin{purplenote}
+本节是对幂零群和可解群研究的拓展。
+\end{purplenote}
+
+% 指标整理：原稿在末项 G_n 后仍写 i≤n；涉及 G_{i+1} 的范围应为 0≤i<n。
+\begin{definition}[次正规序列与正规序列]\label{def:subnormal-and-normal-series}
+群 $G$ 的一个\textbf{次正规序列}是指一个有限子群链
+\[
+  G=G_0\geq G_1\geq\cdots\geq G_n,
+  \qquad G_{i+1}\trianglelefteq G_i\quad(0\leq i<n).
+\]
+其中各商群 $G_i/G_{i+1}$ 称为该序列的\textbf{因子}。
+序列的\textbf{长度}定义为其中严格包含的数目，换言之，就是其非平凡因子的数目。
+若还满足 $G_i\trianglelefteq G$ 对每个 $i$ 成立，则称该序列为\textbf{正规序列}。
+\end{definition}
+
+\begin{purplenote}
+次正规序列不一定是正规序列。
+由第~\ref{sec:nilpotent-and-solvable-groups} 节知，对任意群 $G$，换位子群列的每个有限段
+\[
+  G\geq G^{(1)}\geq\cdots\geq G^{(n)}
+\]
+都是正规序列，见命题~\ref{prop:derived-subgroups-fully-invariant}。
+若 $G$ 是幂零群，则它的上升中心序列
+\[
+  \langle e\rangle=C_0(G)\leq C_1(G)\leq\cdots\leq C_m(G)=G
+\]
+倒序书写后也是正规序列。
+\end{purplenote}
+
+\begin{definition}[改进与真改进]\label{def:series-refinement}
+令 $S$ 为次正规序列 $G=G_0\geq G_1\geq\cdots\geq G_n$。
+称下列新序列为 $S$ 的一个\textbf{一步改进}：
+\[
+  G=G_0\geq\cdots\geq G_i\geq N\geq G_{i+1}\geq\cdots\geq G_n,
+\]
+其中 $G_{i+1}\trianglelefteq N\trianglelefteq G_i$；或者在末尾添入 $N\trianglelefteq G_n$，得到
+\[
+  G=G_0\geq\cdots\geq G_n\geq N.
+\]
+由 $S$ 经过有限次一步改进得到的序列称为 $S$ 的\textbf{改进}。
+若改进后的长度大于 $S$ 的长度，则称为\textbf{真改进}。
+\end{definition}
+
+\begin{definition}[合成列与可解列]\label{def:composition-and-solvable-series}
+一个次正规序列
+\[
+  G=G_0\geq G_1\geq\cdots\geq G_n=\langle e\rangle
+\]
+称为\textbf{合成列}，当且仅当它的每个因子 $G_i/G_{i+1}$ 都是简单群；
+称为\textbf{可解列}，当且仅当它的每个因子都是阿贝尔群。
+\end{definition}
+
+\begin{purplenote}
+下面的性质将在本节中被广泛使用。
+\end{purplenote}
+
+\begin{proposition}\label{prop:simple-quotient-maximal-normal}
+设 $N\trianglelefteq G$ 且 $N\neq G$。
+由推论~\ref{cor:quotient-subgroup-correspondence}，$G/N$ 的任意正规子群都具有 $H/N$ 的形式，其中 $N\leq H\trianglelefteq G$。
+因此，$G/N$ 是简单群，当且仅当 $N$ 是 $G$ 的正规真子群中的极大元，即
+\[
+  N\lneq M\leq G,\quad M\trianglelefteq G
+    \quad\Longrightarrow\quad M=G.
+\]
+\end{proposition}
+
+\begin{purplenote}
+这样的 $N$ 通常称为 $G$ 的\textbf{极大正规子群}。
+\end{purplenote}
+
+% 来源：微信图片_20261206111506_90_26.jpg，2.8.5--2.8.9 及紫笔证明、说明。
+\begin{theorem}\label{thm:composition-series-existence-refinement}
+\begin{enumerate}[label=(\arabic*)]
+  \item 任意有限群 $G$ 都有一个合成列；
+  \item 对一个可解列作任意改进后，仍然得到一个可解列；
+  \item 一个次正规列是合成列，当且仅当它不存在真改进。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:solvability-via-series}
+一个群 $G$ 是可解群，当且仅当它有一个可解列。
+\end{theorem}
+
+\begin{purplenote}
+这里的 $G$ 不一定是有限群。
+\end{purplenote}
+
+% 整理：补明原稿中 G^{(i)}≤G_i 的归纳关系；反方向用前节已有的换位子列，不另换证明路线。
+\begin{purpleproof}
+若 $G$ 可解，则其换位子群列在有限步后到达 $\langle e\rangle$，
+且由定理~\ref{thm:commutator-subgroup-abelian-quotient}，相邻因子都是阿贝尔群，故给出一个可解列。
+
+反之，设 $G=G_0\geq G_1\geq\cdots\geq G_n=\langle e\rangle$ 为可解列。
+由于 $G/G_1$ 是阿贝尔群，由定理~\ref{thm:commutator-subgroup-abelian-quotient} 得 $G^{(1)}=G'\leq G_1$。
+同理，$G_1/G_2$ 是阿贝尔群，故 $G_1'\leq G_2$，进而 $G^{(2)}\leq G_1'\leq G_2$。
+依次下去得到
+\[
+  G^{(i)}\leq G_i\quad(1\leq i\leq n),\qquad
+  G^{(n)}\leq G_n=\langle e\rangle,
+\]
+所以 $G$ 可解。
+\end{purpleproof}
+
+\begin{example}\label{ex:dihedral-and-order-pq-solvable}
+\begin{enumerate}[label=(\arabic*)]
+  \item 二面体群 $D_n=\langle a,b\rangle$（$a^n=e$）是可解群，因为
+  \[
+    D_n\trianglerighteq\langle a\rangle\trianglerighteq\langle e\rangle
+  \]
+  是一个可解列；其中 $D_n/\langle a\rangle\cong\mathbb Z_2$，而 $\langle a\rangle$ 为循环群。
+  \item 若 $|G|=pq$，其中 $p>q$ 且 $p,q$ 都为质数，则 $G$ 包含一个阶为 $p$ 的元素 $a$，且 $\langle a\rangle\trianglelefteq G$，
+  见\hyperref[thm:cauchy-prime-order-element]{Cauchy 定理}和推论~\ref{cor:smallest-prime-index-subgroup-normal}。
+  因此
+  \[
+    G\trianglerighteq\langle a\rangle\trianglerighteq\langle e\rangle
+  \]
+  是一个可解列，从而 $G$ 可解。
+\end{enumerate}
+\end{example}
+
+\begin{purplenote}
+上面例子的重点是验证因子都是阿贝尔群。
+\end{purplenote}
+
+\begin{proposition}\label{prop:finite-solvable-prime-cyclic-composition-factors}
+一个有限群 $G$ 是可解群，当且仅当它有一个合成列，且该列的因子都是阶为质数的循环群。
+\end{proposition}
+
+% 整理：沿用 1.6 允许平凡简单群的约定；此处构造目标合成列时删去重复项，排除平凡因子。
+\begin{purpleproof}[证明思路]
+充分性只需注意，因子全为循环群的合成列是可解列，再用定理~\ref{thm:solvability-via-series}。
+必要性中，对有限可解群 $G$ 的一个可解列，先删去重复项，再经有限次真改进得到一个合成列。
+由定理~\ref{thm:composition-series-existence-refinement} 第 (2) 条，改进后仍为可解列；
+其非平凡因子既简单又阿贝尔，故都是素数阶循环群，见定义~\ref{def:simple-group} 后的说明。
+\end{purpleproof}
+
+\begin{purplenote}
+给定的群可能有多个次正规列、可解列或合成列。下面引入序列的等价概念，以说明合成列的唯一性。
+\end{purplenote}
+
+\begin{definition}[次正规列的等价]\label{def:equivalent-subnormal-series}
+群 $G$ 的两个次正规列 $S,T$ 称为\textbf{等价的}，当且仅当 $S$ 的非平凡因子与 $T$ 的非平凡因子之间存在一一对应，且对应的因子同构。
+\end{definition}
+
+\begin{purplenote}
+两个等价的次正规列不一定有相同数目的项，但一定有相同的长度，即有相同数目的非平凡因子。
+显然，次正规列之间的“等价”是一个等价关系。
+\end{purplenote}
+
+% 来源：微信图片_20261206111509_91_26.jpg，2.8.10、2.8.11 及完整证明、2.8.12 及证明。
+\begin{lemma}\label{lem:composition-series-refinements-equivalent}
+若 $S$ 是群 $G$ 的一个合成列，则 $S$ 的任意改进都与 $S$ 等价。
+\end{lemma}
+
+% 排版：保持引理的三项陈述在同一页。
+\newpage
+\begin{lemma}[Zassenhaus]\label{lem:zassenhaus}
+设 $A^*,A,B^*,B$ 都是群 $G$ 的子群，其中 $A^*\trianglelefteq A$，$B^*\trianglelefteq B$。则有
+\begin{enumerate}[label=(\arabic*)]
+  \item $A^*(A\cap B^*)\trianglelefteq A^*(A\cap B)$；
+  \item $B^*(A^*\cap B)\trianglelefteq B^*(A\cap B)$；
+  \item 有同构
+  \[
+    \frac{A^*(A\cap B)}{A^*(A\cap B^*)}
+      \cong\frac{B^*(A\cap B)}{B^*(A^*\cap B)}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+% 转录整理：以下保留原稿构造满同态 f 的证明路线。
+% 原稿的同态性计算把 a_1c_1a_2c_2 直接写成 a_1a_2c_1c_2；
+% 紫笔已提示 c_1a_2c_1^{-1}∈A^*。据此补明共轭后的 A^* 元素，不能假定 c_1、a_2 交换。
+\begin{proof}
+记 $C=A\cap B$。由于 $B^*\trianglelefteq B$ 且 $C\leq B$，有
+\[
+  A\cap B^*=C\cap B^*\trianglelefteq C.
+\]
+同理，$A^*\cap B\trianglelefteq C$。因此
+\[
+  D=(A\cap B^*)(A^*\cap B)\trianglelefteq C.
+\]
+又由 $A^*\trianglelefteq A$，$A\cap B^*\leq C\leq A$，知
+\[
+  A^*(A\cap B^*)\leq A^*C\leq A;
+\]
+这里的乘积都是子群。同理，$B^*(A^*\cap B)\leq B^*C\leq B$。
+
+现在构造一个满同态
+\[
+  f:A^*C\longrightarrow C/D,\qquad f(ac)=cD
+  \quad(a\in A^*,\ c\in C).
+\]
+若 $a_1c_1=a_2c_2$，则
+\[
+  c_1c_2^{-1}=a_1^{-1}a_2\in A^*\cap B\leq D,
+\]
+从而 $c_1D=c_2D$，所以 $f$ 良定义。对每个 $cD\in C/D$ 都有 $f(c)=cD$，故 $f$ 满射。
+
+由 $A^*\trianglelefteq A$ 及 $c_1\in C\leq A$，有 $c_1a_2c_1^{-1}\in A^*$，于是
+\[
+  a_1c_1a_2c_2
+    =\bigl[a_1(c_1a_2c_1^{-1})\bigr](c_1c_2),
+  \qquad a_1(c_1a_2c_1^{-1})\in A^*.
+\]
+按 $f$ 的定义，
+\[
+  f(a_1c_1a_2c_2)=c_1c_2D
+    =(c_1D)(c_2D)=f(a_1c_1)f(a_2c_2),
+\]
+所以 $f$ 是满同态。
+
+最后，$f(ac)=D$ 当且仅当 $c\in D$，故
+\[
+  \ker f=A^*D=A^*(A\cap B^*),
+\]
+其中最后一个等号用到了 $A^*\cap B\leq A^*$ 及 $A^*(A\cap B^*)$ 为子群。
+所以 $A^*(A\cap B^*)\trianglelefteq A^*C$，并由\hyperref[cor:first-isomorphism]{第一同构定理}得
+\[
+  \frac{A^*(A\cap B)}{A^*(A\cap B^*)}\cong C/D.
+\]
+交换 $A,A^*$ 与 $B,B^*$ 的角色，同理可得第 (2) 条及
+\[
+  \frac{B^*(A\cap B)}{B^*(A^*\cap B)}\cong C/D,
+\]
+从而第 (3) 条也成立。
+\end{proof}
+
+\begin{theorem}[Schreier]\label{thm:schreier-refinement}
+一个群 $G$ 的任意两个次正规序列都有等价的改进；若原序列都是正规序列，则可取等价的正规改进。
+\end{theorem}
+\nopagebreak[4]
+
+% 原稿本段证明为紫笔。整理：补全第二条改进链的端点与指标范围，
+% 明确用 Zassenhaus 引理配对因子；正规情形另用交与积保持对 G 的正规性。
+\begin{purpleproof}
+设原序列为
+\[
+  G=G_0\geq G_1\geq\cdots\geq G_n,
+  \qquad G=H_0\geq H_1\geq\cdots\geq H_m.
+\]
+在末尾添入 $G_{n+1}=H_{m+1}=\langle e\rangle$。对 $0\leq i\leq n$、$0\leq j\leq m+1$，令
+\[
+  G_{i,j}=G_{i+1}(G_i\cap H_j).
+\]
+于是每个相邻区间 $G_i\geq G_{i+1}$ 都有如下改进：
+\[
+  G_i=G_{i,0}\geq G_{i,1}\geq\cdots\geq G_{i,m+1}=G_{i+1}.
+\]
+对 $0\leq i\leq n+1$、$0\leq j\leq m$，相应地令
+\[
+  H_{i,j}=H_{j+1}(G_i\cap H_j),
+\]
+得到
+\[
+  H_j=H_{0,j}\geq H_{1,j}\geq\cdots\geq H_{n+1,j}=H_{j+1}.
+\]
+对 $0\leq i\leq n$、$0\leq j\leq m$，在\hyperref[lem:zassenhaus]{Zassenhaus 引理}中取
+\[
+  A=G_i,\quad A^*=G_{i+1},\quad B=H_j,\quad B^*=H_{j+1}.
+\]
+由其第 (1)、(2) 条有
+\[
+  G_{i,j+1}\trianglelefteq G_{i,j},
+  \qquad H_{i+1,j}\trianglelefteq H_{i,j},
+\]
+而由第 (3) 条，
+\[
+  G_{i,j}/G_{i,j+1}\cong H_{i,j}/H_{i+1,j}.
+\]
+将第一组链按 $i$ 拼接、第二组链按 $j$ 拼接，就得到原来两个次正规序列的改进。
+上式给出它们全部因子的配对，且非平凡因子恰好与非平凡因子对应，所以两个改进等价。
+
+若原来都是正规序列，则 $G_i,H_j$ 均正规于 $G$；因而它们的交以及上述乘积也都正规于 $G$，故所得改进仍是正规序列。
+\end{purpleproof}
+
+% 来源：微信图片_20261206111512_92_26.jpg，2.8.13--2.8.20、紫笔提示及节末推论性说明。
+\begin{theorem}[Jordan--H\"older]\label{thm:jordan-holder}
+一个群 $G$ 的任意两个合成列都是等价的。
+因此，一个有合成列的群确定了一列简单群：忽略平凡因子后，非平凡合成因子在同构及排列的意义下唯一。
+\end{theorem}
+
+% 整理：“唯一的一列简单群”按前述等价定义明确为非平凡因子的同构类型及重数；不指子群链本身唯一。
+\begin{purplenote}
+需注意，该定理并没有说明任意给定的群 $G$ 都有合成列。
+\end{purplenote}
+
+下面是本节的一些习题性质。
+
+\begin{proposition}\label{prop:simple-normal-composition-extension}
+设 $N$ 是群 $G$ 的一个简单正规子群，且 $G/N$ 有一个合成列，则 $G$ 也有一个合成列。
+\end{proposition}
+
+\begin{purplenote}
+证明提示：使用\hyperref[cor:third-isomorphism]{第三同构定理}。
+\end{purplenote}
+
+\begin{proposition}\label{prop:abelian-composition-series-finite}
+一个阿贝尔群有合成列，当且仅当它是有限群。
+\end{proposition}
+
+\begin{purplenote}
+证明提示：对一个合成列 $G=G_0\geq G_1\geq\cdots\geq G_n=\langle e\rangle$，
+先证明 $G_{n-1}$ 有限，再证明 $G_{n-2}/G_{n-1}$ 有限，依次向前。
+\end{purplenote}
+
+% 排版：把短命题与改进定理的提示放在一起。
+\newpage
+\begin{proposition}\label{prop:composition-series-through-normal-subgroup}
+若 $H\trianglelefteq G$ 且 $G$ 有一个合成列，则 $G$ 存在一个以 $H$ 为其中某项的合成列。
+\end{proposition}
+\nopagebreak[4]
+
+% 转录修正：原稿此提示引 2.8.13；取等价改进实际直接用 2.8.12，再用 2.8.10。
+\begin{purplenote}
+证明提示：利用\hyperref[thm:schreier-refinement]{Schreier 定理}，对给定合成列与次正规链
+$G\geq H\geq\langle e\rangle$ 取等价的改进，再用引理~\ref{lem:composition-series-refinements-equivalent}。
+\end{purplenote}
+
+% 排版：短命题与紧随的提示保持在同一页。
+\begin{proposition}\label{prop:solvable-composition-series-finite}
+有合成列的可解群是有限群。
+\end{proposition}
+\nopagebreak[4]
+
+\begin{purplenote}
+证明思路类似于命题~\ref{prop:abelian-composition-series-finite}。
+\end{purplenote}
+
+\begin{proposition}\label{prop:product-solvable-subgroups-normal-factor}
+若 $H,K$ 是群 $G$ 的可解子群，且 $H\trianglelefteq G$，则 $HK$ 也是 $G$ 的可解子群。
+\end{proposition}
+
+\begin{purplenote}
+证明提示：取可解列 $H=H_0\geq\cdots\geq H_n=\langle e\rangle$ 与
+$K=K_0\geq\cdots\geq K_m=\langle e\rangle$，只需验证
+\[
+  \begin{aligned}
+    HK=HK_0&\geq HK_1\geq\cdots\geq HK_m=H\\
+      &\geq H_1\geq\cdots\geq H_n=\langle e\rangle
+  \end{aligned}
+\]
+也是一个可解列。
+\end{purplenote}
+
+\begin{proposition}\label{prop:groups-of-order-p-squared-q-solvable}
+若 $p,q$ 都是质数，则任意阶为 $p^2q$ 的群都是可解群。
+\end{proposition}
+
+% 范围整理：原稿的三种大小关系讨论 p≠q；补明 p=q 时是有限 p 群的边界，不扩写分类证明。
+\begin{purplenote}
+证明提示：当 $p\neq q$ 时，利用命题~\ref{prop:prime-order-subgroup-small-cofactor-normal}、
+\ref{prop:unique-normal-subgroup-prime-power-index}，分 $p>q$、$q>p^2$、$p<q<p^2$ 讨论；
+最后一种情形的思路类似于命题~\ref{prop:normal-sylow-orders-12-28-56-200}。
+若 $p=q$，则 $G$ 为有限 $p$-群，由定理~\ref{thm:finite-p-groups-nilpotent} 及命题~\ref{prop:nilpotent-implies-solvable} 即得。
+\end{purplenote}
+
+\begin{proposition}\label{prop:nilpotence-via-central-normal-series}
+一个群 $G$ 是幂零群，当且仅当它有一个正规序列
+\[
+  G=G_0\geq G_1\geq\cdots\geq G_n=\langle e\rangle,
+\]
+使得
+\[
+  G_i/G_{i+1}\leq C(G/G_{i+1})\qquad(0\leq i<n).
+\]
+\end{proposition}
+
+\begin{purplenote}
+证明提示：直接利用命题~\ref{prop:lower-central-series-nilpotence}。
+
+由此可见，若 $H\leq C(G)$ 且 $G/H$ 是幂零群，则 $G$ 也是幂零群。
+\end{purplenote}

@@ -6,7 +6,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `TexNote/algebra/` | Hungerford《代数》自学笔记，目前包含 1.1–1.9、2.1–2.5 节 |
+| `TexNote/algebra/` | Hungerford《代数》自学笔记，目前包含 1.1–1.9、2.1–2.8 节 |
 | `TexNote/real_analysis/` | 实变函数笔记，当前仅有模板，尚未整理正文 |
 | `pdf/` | 可直接阅读或下载的 PDF |
 | `.vscode/` | VS Code 编译与预览配置 |
