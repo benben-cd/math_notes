@@ -144,7 +144,7 @@
 \end{purpleproof}
 
 \begin{purplenote}
-给定的群可能有多个次正规列、可解列或合成列。下面引入序列的等价概念，以说明合成列的唯一性。
+给定的群可能有多个次正规列、可解列或合成列。下面引入序列的等价概念，以说明任意两个合成列的等价性。
 \end{purplenote}
 
 \begin{definition}[次正规列的等价]\label{def:equivalent-subnormal-series}
@@ -153,6 +153,11 @@
 
 \begin{purplenote}
 两个等价的次正规列不一定有相同数目的项，但一定有相同的长度，即有相同数目的非平凡因子。
+% 根据 2026-12-06 的讨论补充以下两点，非原稿；保留原有首句及末句。
+这里的一一对应不要求保持因子在原序列中的位置：可以将非平凡因子重新配对，而不要求同一位置的因子同构。
+
+各对因子之间的具体同构可以分别选取；这些同构之间不要求满足额外的相容条件，也不要求由 $G$ 的同一个自同构诱导。
+
 显然，次正规列之间的“等价”是一个等价关系。
 \end{purplenote}
 
@@ -376,6 +381,9 @@ $K=K_0\geq\cdots\geq K_m=\langle e\rangle$，只需验证
 
 \begin{purplenote}
 证明提示：直接利用命题~\ref{prop:lower-central-series-nilpotence}。
+% 根据 2026-12-06 的讨论补充充分性提示的具体依据，非原稿。
+其中充分性先由命题~\ref{prop:commutator-subgroup-pair-properties} 第 (4) 条，
+将题设的中心条件改写为 $(G_i,G)\leq G_{i+1}$，再沿下降中心序列作归纳。
 
 由此可见，若 $H\leq C(G)$ 且 $G/H$ 是幂零群，则 $G$ 也是幂零群。
 \end{purplenote}
