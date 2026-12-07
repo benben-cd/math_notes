@@ -2,7 +2,7 @@
 \subsection{有限群的分类}\label{sec:finite-group-classification}
 
 % 来源目录：../../NotePhotos/BaiduSyncdisk/algebra/2.6/（相对于本科目目录）。
-% 共 4 张照片，覆盖 2.6.1--2.6.10、跨页证明、分类表和紫笔旁注；文件名编号不是原稿页码。
+% 共 5 张照片，覆盖 2.6.1--2.6.11、跨页证明、分类表和紫笔旁注；文件名编号不是原稿页码。
 
 % 来源：微信图片_20261124140052_87_215.jpg，节首紫笔说明、2.6.1 及其证明前半。
 \begin{purplenote}
@@ -200,4 +200,60 @@ $D_6,A_4,T$ 中任意两个群不同构。
 得到由相应生成元和关系确定的自由群的商群到目标群的满同态，从而控制该自由群商群的元素个数下界。
 若这些关系还能约束该商群的元素个数上界，且两界相同，则由目标群 $G$ 推出的必要条件就够了，
 即这些必要条件能完整确定这个群 $G$。
+\end{purplenote}
+
+% 另页排版，保持前一条的紫笔旁注与本条的两项陈述各自完整。
+\newpage
+% 来源：微信图片_20261204160205_108_215.jpg，2.6.11、证明思路及两处紫笔旁注。
+\begin{proposition}\label{prop:nonabelian-odd-prime-cubed-generator-relations}
+设 $p$ 是奇质数。若 $G$ 是阶为 $p^3$ 的非阿贝尔群，则可以选取生成元，使其满足下列两组条件之一：
+\begin{enumerate}[label=(\arabic*)]
+  \item $G=\langle a,b\rangle$，$|a|=p^2$，$|b|=p$，$b^{-1}ab=a^{1+p}$。
+  \item $G=\langle a,b,c\rangle$，$|a|=|b|=|c|=p$，$c=a^{-1}b^{-1}ab$，$ca=ac$，$cb=bc$。
+\end{enumerate}
+\end{proposition}
+
+\begin{purplenote}
+这里推出的只是阶为 $p^3$ 的非阿贝尔群的必要条件非充分条件。
+\end{purplenote}
+
+\begin{proof}
+记 $Z=C(G)$。由命题~\ref{prop:center-commutator-nonabelian-order-prime-cubed}知，$Z$ 是换位子生成的子群且$|Z|=p$，故 $|G/Z|=p^2$，所以 $G/Z$是阿贝尔群。进而$G/Z \cong \mathbb Z_p\oplus\mathbb Z_p$或者$G/Z \cong \mathbb Z_{p^2}$。若后者成立则 $G$ 由中心和一个陪集代表生成，因而是阿贝尔群，与非阿贝尔性矛盾。因此$G/Z \cong \mathbb Z_p\oplus\mathbb Z_p$。
+
+若 $G$ 有阶为 $p^2$ 的元素，取这样的 $a$，记 $A=\langle a\rangle$。由推论~\ref{cor:smallest-prime-index-subgroup-normal}，指数为 $p$ 的 $A$ 正规。
+取 $x\notin A$，则 $xA$ 生成 $G/A$，故 $G=\langle a,x\rangle$，且 $x^p\in A$。
+由 $A$ 正规，则存在某个小于等于 $p^2-1$ 的正整数 $r\neq 1$ 使得 $x^{-1}ax=a^r$。迭代共轭 $p$ 次得 $a^{r^p}=x^{-p}ax^p=a$。
+故 $r^p\equiv1\pmod{p^2}$，再由费马小定理得到 $r\equiv1\pmod p$。因此可写 $x^{-1}ax=a^{1+kp}$，其中 $1\leq k\leq p-1$。
+设 $x^p=a^m$, 故 $a^{m(1+kp)}=(x^{-1}ax)^m=a^m$，于是 $p^2\mid mkp$，而 $p\nmid k$，故 $p\mid m$。
+取 $1\leq\ell\leq p-1$ 使 \mbox{$k\ell\equiv1\pmod p$}，令 $y=x^\ell$。此时 $yA=(xA)^\ell$ 仍生成 $G/A$，且
+\[
+  y^{-1}ay=a^{1+p},\qquad y^p=a^{pq}
+\]
+这里分别用了 $(1+kp)^\ell\equiv1+k\ell p\pmod{p^2}$ 和 $y^p=(x^p)^\ell=a^{m\ell}$，其中 $q=m\ell/p$。
+
+在陪集 $yA$ 中取 $b=ya^t$。$bA=yA$，所以 $G=\langle a,b\rangle$且有 $b^{-1}ab=y^{-1}ay=a^{1+p}$。记 $u=1+p$，反复利用 $a^ty=ya^{tu}$ 得
+\[
+  (ya^t)^p=y^p a^{t(1+u+\cdots+u^{p-1})}.
+\]
+由于 $u^i\equiv1+ip\pmod{p^2}$，且 $p$ 为奇质数，指数中的和满足
+\[
+  1+u+\cdots+u^{p-1}\equiv p+p\,\frac{p(p-1)}2\equiv p\pmod{p^2}.
+\]
+所以 $(ya^t)^p=a^{p(q+t)}$。取 $t=-q$，便有 $b^p=e$；又因 $b\notin A$，得到 $|b|=p$。即得到第一种形式。
+
+若 $G$ 无阶为 $p^2$ 的元素，则每个非单位元素的阶都为 $p$，因为阶为 $p^3$ 的元素会生成整个群，使 $G$ 循环。
+取 $a,b$ 使 $aZ,bZ$ 对应于 $\mathbb Z_p\oplus\mathbb Z_p$ 的一组基，则 $G=\langle a,b,Z\rangle$ 且 $|a|=|b|=p$。
+商群 $G/Z$ 交换，故 $c=a^{-1}b^{-1}ab\in Z$。若 $c=e$，则 $a,b$ 交换，$G=\langle a,b,Z\rangle$ 就是阿贝尔群。
+因此 $c\ne e$。由 $|Z|=p$ 得 $|c|=p$、$Z=\langle c\rangle$，于是 $G=\langle a,b,c\rangle$ 且 $c$ 与 $a,b$ 交换。即得到第二种形式。
+\end{proof}
+
+\begin{purplenote}
+在 $|a|=p^2$ 的情形，最初选取的代表是可能有 $p^2$ 阶的，故如果一直尝试反证这个代表元没有$p^2$阶是有可能证不出来的，故应在同一个陪集里调整代表，找一个能与 $a$ 生成 $G$ 的 $p$ 阶元素。
+\end{purplenote}
+
+% 根据用户与 ChatGPT 的讨论精简整理，非原稿。
+\begin{purplenote}
+\textbf{解题札记（据讨论整理）。} 一旦得到 $y^p=a^{pq}$，就可以用 $a$ 的幂调整 $y$。同一个陪集保留了生成性与共轭关系，条件 $q+t\equiv0\pmod p$ 决定了怎样抵消 $y^p$。
+例如，得到标准生成元 $a,b$ 后，$ba$ 与 $b$ 属于同一陪集，且 $(ba)^p=a^p\ne e$，所以 $ba$ 有 $p^2$ 阶。
+奇质数的条件用在指数求和上。
 \end{purplenote}
